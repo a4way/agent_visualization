@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agent Visualization - Intelligente Zusammenarbeit visualisiert</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1><i class="fas fa-robot"></i> Agent Visualization</h1>
+                <p>Erlebe, wie intelligente Agenten kommunizieren und zusammenarbeiten</p>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <!-- Agent Network Visualization with Communication -->
+            <section class="visualization-section">
+                <h2>🔗 Agent-Netzwerk & Kommunikation</h2>
+                <div class="network-container">
+                    <canvas id="networkCanvas" width="1000" height="600"></canvas>
+                    <div class="network-overlay">
+                        <div class="current-message" id="currentMessage" style="display: none;">
+                            <div class="message-bubble">
+                                <div class="message-content" id="overlayMessageContent"></div>
+                                <div class="message-arrow"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="network-controls">
+                        <div class="network-legend">
+                            <div class="legend-item">
+                                <div class="legend-color coordinator"></div>
+                                <span>Koordinator-Agent</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color worker"></div>
+                                <span>Arbeiter-Agent</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color specialist"></div>
+                                <span>Spezialist-Agent</span>
+                            </div>
+                        </div>
+                        <div class="communication-status">
+                            <div class="status-indicator" id="commStatus">
+                                <i class="fas fa-circle"></i>
+                                <span>Bereit</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Agent Cards -->
+            <section class="agents-section">
+                <h2>🤖 Aktive Agenten</h2>
+                <div class="agents-grid">
+                    <div class="agent-card" data-agent="coordinator">
+                        <div class="agent-header">
+                            <div class="agent-avatar coordinator">
+                                <i class="fas fa-crown"></i>
+                            </div>
+                            <div class="agent-info">
+                                <h3>Koordinator-Agent</h3>
+                                <span class="agent-status active">Aktiv</span>
+                            </div>
+                        </div>
+                        <div class="agent-description">
+                            Orchestriert Aufgaben und koordiniert andere Agenten
+                        </div>
+                        <div class="agent-metrics">
+                            <div class="metric">
+                                <span class="metric-label">Aufgaben verteilt:</span>
+                                <span class="metric-value" id="coordinator-tasks">0</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-label">Aktive Verbindungen:</span>
+                                <span class="metric-value" id="coordinator-connections">3</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="agent-card" data-agent="analyst">
+                        <div class="agent-header">
+                            <div class="agent-avatar specialist">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="agent-info">
+                                <h3>Analyse-Agent</h3>
+                                <span class="agent-status active">Aktiv</span>
+                            </div>
+                        </div>
+                        <div class="agent-description">
+                            Analysiert Daten und erstellt Berichte
+                        </div>
+                        <div class="agent-metrics">
+                            <div class="metric">
+                                <span class="metric-label">Analysen erstellt:</span>
+                                <span class="metric-value" id="analyst-reports">0</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-label">Genauigkeit:</span>
+                                <span class="metric-value">98.5%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="agent-card" data-agent="writer">
+                        <div class="agent-header">
+                            <div class="agent-avatar worker">
+                                <i class="fas fa-pen"></i>
+                            </div>
+                            <div class="agent-info">
+                                <h3>Content-Agent</h3>
+                                <span class="agent-status active">Aktiv</span>
+                            </div>
+                        </div>
+                        <div class="agent-description">
+                            Erstellt und optimiert Texte und Inhalte
+                        </div>
+                        <div class="agent-metrics">
+                            <div class="metric">
+                                <span class="metric-label">Texte erstellt:</span>
+                                <span class="metric-value" id="writer-texts">0</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-label">Wörter/Min:</span>
+                                <span class="metric-value">450</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="agent-card" data-agent="researcher">
+                        <div class="agent-header">
+                            <div class="agent-avatar specialist">
+                                <i class="fas fa-search"></i>
+                            </div>
+                            <div class="agent-info">
+                                <h3>Research-Agent</h3>
+                                <span class="agent-status active">Aktiv</span>
+                            </div>
+                        </div>
+                        <div class="agent-description">
+                            Recherchiert Informationen und sammelt Daten
+                        </div>
+                        <div class="agent-metrics">
+                            <div class="metric">
+                                <span class="metric-label">Quellen gefunden:</span>
+                                <span class="metric-value" id="researcher-sources">0</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-label">Relevanz-Score:</span>
+                                <span class="metric-value">94.2%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Communication History -->
+            <section class="communication-section">
+                <h2>📜 Kommunikations-Verlauf</h2>
+                <div class="communication-log" id="communicationLog">
+                    <div class="log-placeholder">
+                        <i class="fas fa-history"></i>
+                        <p>Kommunikationsverlauf wird hier angezeigt...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Control Panel -->
+            <section class="control-section">
+                <h2>🎮 Steuerung</h2>
+                <div class="control-panel">
+                    <div class="scenario-selector">
+                        <label for="scenario">Wähle ein Szenario:</label>
+                        <select id="scenario">
+                            <option value="content-creation">Content-Erstellung</option>
+                            <option value="market-analysis">Marktanalyse</option>
+                            <option value="problem-solving">Problemlösung</option>
+                            <option value="research-project">Forschungsprojekt</option>
+                        </select>
+                    </div>
+                    <div class="control-buttons">
+                        <button id="startSimulation" class="btn btn-primary">
+                            <i class="fas fa-play"></i> Simulation starten
+                        </button>
+                        <button id="pauseSimulation" class="btn btn-secondary" disabled>
+                            <i class="fas fa-pause"></i> Pausieren
+                        </button>
+                        <button id="resetSimulation" class="btn btn-danger">
+                            <i class="fas fa-stop"></i> Zurücksetzen
+                        </button>
+                    </div>
+                    <div class="speed-control">
+                        <label for="speed">Geschwindigkeit:</label>
+                        <input type="range" id="speed" min="0.3" max="2" step="0.1" value="0.8">
+                        <span id="speedValue">0.8x</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Performance Dashboard -->
+            <section class="dashboard-section">
+                <h2>📊 Performance Dashboard</h2>
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <h3>Gesamtleistung</h3>
+                        <div class="performance-chart">
+                            <canvas id="performanceChart" width="300" height="200"></canvas>
+                        </div>
+                    </div>
+                    <div class="dashboard-card">
+                        <h3>Kommunikations-Effizienz</h3>
+                        <div class="efficiency-meter">
+                            <div class="meter">
+                                <div class="meter-fill" id="efficiencyMeter"></div>
+                            </div>
+                            <span class="meter-value" id="efficiencyValue">0%</span>
+                        </div>
+                    </div>
+                    <div class="dashboard-card">
+                        <h3>Aktive Verbindungen</h3>
+                        <div class="connection-stats">
+                            <div class="stat">
+                                <span class="stat-number" id="totalConnections">0</span>
+                                <span class="stat-label">Verbindungen</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number" id="messagesPerSecond">0</span>
+                                <span class="stat-label">Nachrichten/Sek</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html> 
